@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="title desc">
+  <title id="title">Vampyr training emblem</title>
+  <desc id="desc">An angular navy X and bat over a crimson wordmark on pale pink.</desc>
+  <defs>
+    <pattern id="paper-grain" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="2" r=".55" fill="#cbb9ba" opacity=".36" />
+      <circle cx="6" cy="6" r=".45" fill="#fffaf8" opacity=".8" />
+    </pattern>
+    <clipPath id="x-clip">
+      <path d="M18 79 119 91 194 179 267 92 378 75 267 199 380 326 270 310 196 229 120 315 18 331 132 201Z" />
+    </clipPath>
+  </defs>
+  <rect width="400" height="400" rx="32" fill="#f6e8e6" />
+  <rect width="400" height="400" rx="32" fill="url(#paper-grain)" />
+  <g fill="#cb3932" font-family="Impact, Haettenschweiler, 'Arial Narrow', sans-serif" font-weight="900" text-anchor="middle" opacity=".96">
+    <text x="301" y="135" font-size="88" letter-spacing="-8">VAM</text>
+    <text x="306" y="343" font-size="91" letter-spacing="-8">PYR</text>
+  </g>
+  <g fill="#142d61" stroke="#0d2047" stroke-linejoin="round" stroke-width="5">
+    <path d="M18 79 119 91 194 179 163 210 132 201Z" />
+    <path d="m267 92 111-17-111 124-31-27Z" />
+    <path d="m132 201 31 9 31 19-74 86-102 16Z" />
+    <path d="m236 208 31-9 113 127-110-16-74-81Z" />
+  </g>
+  <g clip-path="url(#x-clip)" fill="none" stroke="#8091b7" stroke-width="1.7" opacity=".68">
+    <path d="M-60 104 116-72M-36 130 140-46M-12 156 164-20M12 182 188 6M36 208 212 32M60 234 236 58M84 260 260 84M108 286 284 110M132 312 308 136M156 338 332 162M180 364 356 188M204 390 380 214M228 416 404 240" />
+    <path d="M89-25 265 151M65-1 241 175M41 23 217 199M17 47 193 223M-7 71 169 247M-31 95 145 271M-55 119 121 295M-79 143 97 319M-103 167 73 343M-127 191 49 367" />
+  </g>
+  <g fill="#12295a" stroke="#0d2047" stroke-linejoin="round" stroke-width="3">
+    <path d="M198 206c-22-37-51-56-88-51l-28-32-4 54-39 26 39 4c-18 14-28 32-29 53 23-16 43-19 61-9 12 6 22 19 34 34l31-14 23 71 24-71 31 14c12-15 22-28 34-34 18-10 38-7 61 9-1-21-11-39-29-53l39-4-39-26-4-54-28 32c-37-5-66 14-88 51Z" />
+    <path d="m168 197 16-35 14 24 14-24 16 35-7 47-19 24-8 39-8-39-19-24Z" fill="#1b3975" />
+    <path d="m181 210 11 5-12 5Zm35 0-11 5 12 5Z" fill="#f6e8e6" stroke="none" />
+    <path d="m190 241 8 13 8-13-8 4Z" fill="#cb3932" stroke="none" />
+  </g>
+  <g fill="none" stroke="#8091b7" stroke-width="2" opacity=".85">
+    <path d="m82 178 49 28m-61-7 55 21m-45-40 55 26m146-28-49 28m61-7-55 21m45-40-55 26" />
+    <path d="m20 83 100 14 73 86m75-91 104-14-105 119M19 327l113-126m136 109 111 17-112-126" />
+  </g>
+</svg>
