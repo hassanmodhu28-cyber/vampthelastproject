@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <!-- iOS PWA / Add-to-Home-Screen Meta Tags for iPhone 14 Pro Max -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="VAMPIREs Deen" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#141318" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>VAMPIREs Deen — x_V4mpyr</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --turquoise: #0BC9DD;
+      --ink: #141318;
+      --vintage-pink: #D486AE;
+      --bubblegum: #FFC0E8;
+      --offwhite: #F2EDEF;
+      --yellow: #F5DE10;
+      --vamp-red: #E9232D;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--ink);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      height: 100dvh;
+      min-height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* Instant touch response with zero 300ms delay & no accidental double-tap zoom */
+    button, a, label, select, input, textarea {
+      touch-action: manipulation;
+    }
+
+    /* Prevent iOS Safari auto-zoom on form focus */
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+
+    .font-comic {
+      font-family: 'Bangers', cursive;
+      letter-spacing: 0.05em;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Electric Turquoise + Subtle Comic Halftone Background */
+    .comic-shell {
+      background-color: var(--turquoise);
+      background-image:
+        radial-gradient(rgba(20, 19, 24, 0.14) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(255, 192, 232, 0.25) 1.5px, transparent 1.5px);
+      background-size: 16px 16px;
+      background-position: 0 0, 8px 8px;
+    }
+
+    /* Halftone pink surface */
+    .halftone-pink {
+      background-color: var(--bubblegum);
+      background-image: radial-gradient(rgba(212, 134, 174, 0.65) 1.6px, transparent 1.6px);
+      background-size: 10px 10px;
+    }
+
+    /* Bold Comic Card */
+    .comic-card {
+      background: var(--offwhite);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 4px 4px 0px var(--ink);
+      transition: box-shadow 0.18s ease, transform 0.12s ease;
+    }
+
+    .comic-card-done {
+      background: #fff5f8;
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--vamp-red);
+    }
+
+    .comic-btn {
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .comic-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    /* iOS Safe Area Helpers (Dynamic Island & Home Indicator) */
+    .safe-top-header {
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .safe-bottom-nav {
+      padding-bottom: max(env(safe-area-inset-bottom, 0px), 10px);
+    }
+    .safe-intro-pad {
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* Stacked VAMPIREs / Deen Brand + Subtle Gleam Shimmer */
+    .gym-brand-stack {
+      display: inline-flex;
+      flex-direction: column;
+      line-height: 0.86;
+      position: relative;
+    }
+    @keyframes logoGleam {
+      0%, 72% { filter: brightness(1); }
+      82% { filter: brightness(1.22) drop-shadow(0 0 6px rgba(245, 222, 16, 0.55)); }
+      100% { filter: brightness(1); }
+    }
+    .gym-brand-top {
+      font-family: 'Bangers', cursive;
+      color: var(--yellow);
+      text-shadow: 2px 2px 0px var(--ink), -1px -1px 0px var(--ink), 1px -1px 0px var(--ink), -1px 1px 0px var(--ink);
+      letter-spacing: 0.06em;
+      animation: logoGleam 4.2s ease-in-out infinite;
+    }
+    .gym-brand-sub {
+      font-family: 'Bangers', cursive;
+      color: var(--bubblegum);
+      text-shadow: 2px 2px 0px var(--ink), -1px -1px 0px var(--ink);
+      align-self: flex-end;
+      margin-right: -4px;
+      transform: rotate(-3deg);
+      letter-spacing: 0.08em;
+    }
+
+    /* Live Clock Pulse Dot when Rest Timer is active */
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+    .rest-live-dot {
+      animation: pulseDot 1s ease-in-out infinite;
+    }
+
+    /* ========================================= */
+    /* STAGE 1: UNSKIPPABLE VAMPIRE CHOMP        */
+    /* ========================================= */
+    @keyframes fangTopChomp {
+      0% { transform: translateY(-100%); }
+      55% { transform: translateY(0%); }
+      72% { transform: translateY(-12%); }
+      100% { transform: translateY(0%); }
+    }
+    @keyframes fangBottomChomp {
+      0% { transform: translateY(100%); }
+      55% { transform: translateY(0%); }
+      72% { transform: translateY(12%); }
+      100% { transform: translateY(0%); }
+    }
+    @keyframes chompShake {
+      0%, 48% { transform: translate(0, 0); }
+      54% { transform: translate(-6px, 5px) rotate(-1deg); }
+      60% { transform: translate(6px, -4px) rotate(1deg); }
+      66% { transform: translate(-4px, 3px); }
+      74%, 100% { transform: translate(0, 0); }
+    }
+    @keyframes redFlash {
+      0%, 50% { opacity: 0; }
+      56% { opacity: 0.9; }
+      75% { opacity: 0.25; }
+      100% { opacity: 0; }
+    }
+    @keyframes chompPop {
+      0%, 48% { transform: scale(0) rotate(-12deg); opacity: 0; }
+      58% { transform: scale(1.18) rotate(-6deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-6deg); opacity: 1; }
+    }
+    .anim-fang-top { animation: fangTopChomp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-fang-bottom { animation: fangBottomChomp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-chomp-shake { animation: chompShake 1.1s ease-in-out forwards; }
+    .anim-red-flash { animation: redFlash 1.1s ease-out forwards; }
+    .anim-chomp-pop { animation: chompPop 1.0s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    /* ========================================= */
+    /* STAGE 2: ANIMATED x_V4mpyr LOGO           */
+    /* ========================================= */
+    @keyframes logoDrop {
+      0% { transform: scale(0.3) rotate(-8deg); opacity: 0; }
+      60% { transform: scale(1.06) rotate(2deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes starburstPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.08) rotate(8deg); }
+    }
+    @keyframes wingFlapLeft {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-10deg) scaleX(1.05); }
+    }
+    @keyframes wingFlapRight {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(10deg) scaleX(1.05); }
+    }
+    @keyframes bannerPop {
+      0% { transform: scale(0) translateY(16px) rotate(-3deg); opacity: 0; }
+      100% { transform: scale(1) translateY(0) rotate(-2deg); opacity: 1; }
+    }
+    .anim-logo-drop { animation: logoDrop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .anim-starburst { animation: starburstPulse 1.8s ease-in-out infinite; transform-origin: center; }
+    .anim-wing-l { animation: wingFlapLeft 0.7s ease-in-out infinite; transform-origin: 100px 105px; }
+    .anim-wing-r { animation: wingFlapRight 0.7s ease-in-out infinite; transform-origin: 100px 105px; }
+    .anim-banner-pop { animation: bannerPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s forwards; opacity: 0; }
+
+    /* Subtle Blood Drip Border Animation */
+    @keyframes subtleDrip {
+      0%, 100% { transform: scaleY(0.85); }
+      50% { transform: scaleY(1.3); }
+    }
+    .drip-1 { animation: subtleDrip 3.8s ease-in-out infinite; transform-origin: top; }
+    .drip-2 { animation: subtleDrip 4.6s ease-in-out infinite 1.1s; transform-origin: top; }
+    .drip-3 { animation: subtleDrip 3.4s ease-in-out infinite 0.5s; transform-origin: top; }
+    .drip-4 { animation: subtleDrip 4.9s ease-in-out infinite 1.8s; transform-origin: top; }
+
+    /* Card & Slide Animations (Only on Day Switch) */
+    @keyframes cardFadeUp {
+      0% { opacity: 0; transform: translateY(10px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-card-up {
+      opacity: 0;
+      animation: cardFadeUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes slideInRight {
+      0% { opacity: 0; transform: translateX(22px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideInLeft {
+      0% { opacity: 0; transform: translateX(-22px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .slide-next { animation: slideInRight 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .slide-prev { animation: slideInLeft 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* Tactile Check Pop */
+    @keyframes checkPop {
+      0% { transform: scale(0.82); }
+      55% { transform: scale(1.14); }
+      100% { transform: scale(1); }
+    }
+    .animate-check-pop { animation: checkPop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    /* Crimson Strike-Through on Crossed Sets */
+    @keyframes slashSweep {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+    .crimson-slash-line {
+      position: absolute;
+      left: 12px;
+      right: 112px;
+      top: 50%;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--vamp-red);
+      transform-origin: left center;
+      animation: slashSweep 0.18s ease-out forwards;
+      pointer-events: none;
+    }
+
+    /* Smooth SVG Progress Ring */
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    /* iOS Momentum Scrolling */
+    .vamp-scroll {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+    }
+    .vamp-scroll::-webkit-scrollbar { width: 3px; }
+    .vamp-scroll::-webkit-scrollbar-track { background: transparent; }
+    .vamp-scroll::-webkit-scrollbar-thumb { background: rgba(20, 19, 24, 0.45); border-radius: 9999px; }
+
+    /* Modal Slide Up */
+    @keyframes modalUp {
+      0% { transform: translateY(24px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    .animate-modal-up { animation: modalUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* Shockwave Ring */
+    @keyframes shockRing {
+      0% { transform: scale(0.4); opacity: 0.95; }
+      100% { transform: scale(2.6); opacity: 0; }
+    }
+    .tap-ring {
+      position: fixed;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 3px solid var(--vamp-red);
+      pointer-events: none;
+      z-index: 9999;
+      animation: shockRing 0.38s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="flex justify-center items-center w-full h-[100dvh] min-h-[100dvh] bg-[#141318] select-none">
+
+  <!-- Ambient Minimal VFX Canvas -->
+  <canvas id="vfxCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+  <!-- Main Mobile App Shell (Full-bleed on iPhone 14 Pro Max 430x932, framed on desktop) -->
+  <div id="appShell" class="relative z-10 w-full sm:max-w-[430px] h-[100dvh] sm:h-[94dvh] sm:max-h-[932px] sm:rounded-[34px] comic-shell border-x-0 sm:border-[4px] border-[#141318] sm:shadow-[10px_10px_0px_#000] flex flex-col overflow-hidden">
+
+    <!-- ========================================================= -->
+    <!-- UNSKIPPABLE 3-STAGE LAUNCH OVERLAY                        -->
+    <!-- Stage 1: Vampire Chomp -> Stage 2: x_V4mpyr Logo -> Login -->
+    <!-- ========================================================= -->
+    <div id="introOverlay" class="fixed inset-0 z-[100] flex items-center justify-center comic-shell overflow-hidden h-[100dvh] safe-intro-pad">
+
+      <!-- STAGE 1: VAMPIRE CHOMP -->
+      <div id="stage1Chomp" class="absolute inset-0 flex items-center justify-center bg-[#141318] anim-chomp-shake">
+        <div class="absolute inset-0 bg-[#E9232D] pointer-events-none anim-red-flash z-30"></div>
+
+        <svg class="absolute top-0 left-0 w-full h-[53%] anim-fang-top z-20" viewBox="0 0 400 260" preserveAspectRatio="none">
+          <path d="M0,0 L400,0 L400,120 L330,120 L295,248 L255,120 L145,120 L105,248 L70,120 L0,120 Z" fill="#F2EDEF" stroke="#141318" stroke-width="8" stroke-linejoin="round"/>
+          <path d="M98,215 L105,248 L112,215 Q105,222 98,215 Z" fill="#E9232D"/>
+          <path d="M288,215 L295,248 L302,215 Q295,222 288,215 Z" fill="#E9232D"/>
+        </svg>
+
+        <svg class="absolute bottom-0 left-0 w-full h-[53%] anim-fang-bottom z-20" viewBox="0 0 400 260" preserveAspectRatio="none">
+          <path d="M0,260 L400,260 L400,145 L315,145 L285,36 L250,145 L150,145 L115,36 L85,145 L0,145 Z" fill="#F2EDEF" stroke="#141318" stroke-width="8" stroke-linejoin="round"/>
+          <path d="M108,68 L115,36 L122,68 Q115,61 108,68 Z" fill="#E9232D"/>
+          <path d="M278,68 L285,36 L292,68 Q285,61 278,68 Z" fill="#E9232D"/>
+        </svg>
+
+        <div class="relative z-40 anim-chomp-pop px-8 py-3.5 bg-[#F5DE10] border-4 border-[#141318] shadow-[6px_6px_0px_#E9232D]">
+          <span class="font-comic text-6xl text-[#E9232D] tracking-wider" style="text-shadow: 3px 3px 0 #141318;">CHOMP!</span>
+        </div>
+      </div>
+
+      <!-- STAGE 2: ANIMATED x_V4mpyr LOGO -->
+      <div id="stage2Logo" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 comic-shell">
+        <div class="anim-logo-drop relative flex flex-col items-center">
+          <div class="font-comic text-5xl sm:text-6xl text-[#141318] tracking-widest mb-2" style="text-shadow: 3px 3px 0 #FFC0E8, 5px 5px 0 #F2EDEF;">
+            x_V4mpyr
+          </div>
+
+          <div class="relative w-64 h-64 flex items-center justify-center">
+            <svg class="absolute inset-0 w-full h-full anim-starburst" viewBox="0 0 200 200">
+              <polygon points="100,4 118,46 164,20 148,66 196,74 156,104 188,144 140,140 132,192 100,152 68,192 60,140 12,144 44,104 4,74 52,66 36,20 82,46"
+                fill="#D486AE" stroke="#141318" stroke-width="4" stroke-linejoin="round"/>
+              <circle cx="100" cy="100" r="68" fill="#FFC0E8" stroke="#141318" stroke-width="5"/>
+            </svg>
+
+            <svg class="relative z-10 w-52 h-52" viewBox="0 0 200 200">
+              <path d="M36,36 L70,36 L100,76 L130,36 L164,36 L118,100 L164,164 L130,164 L100,124 L70,164 L36,164 L82,100 Z"
+                fill="#F2EDEF" stroke="#141318" stroke-width="6" stroke-linejoin="round"/>
+              <g class="anim-wing-l">
+                <path d="M98,104 Q68,72 28,96 Q44,108 42,126 Q60,116 70,128 Q84,116 98,118 Z"
+                  fill="#141318" stroke="#F2EDEF" stroke-width="2.5" stroke-linejoin="round"/>
+              </g>
+              <g class="anim-wing-r">
+                <path d="M102,104 Q132,72 172,96 Q156,108 158,126 Q140,116 130,128 Q116,116 102,118 Z"
+                  fill="#141318" stroke="#F2EDEF" stroke-width="2.5" stroke-linejoin="round"/>
+              </g>
+              <polygon points="100,76 88,92 84,116 100,130 116,116 112,92" fill="#141318" stroke="#F2EDEF" stroke-width="2.5"/>
+              <polygon points="88,92 80,72 95,84" fill="#141318" stroke="#F2EDEF" stroke-width="2"/>
+              <polygon points="112,92 120,72 105,84" fill="#141318" stroke="#F2EDEF" stroke-width="2"/>
+              <polygon points="90,99 97,102 91,105" fill="#F5DE10"/>
+              <polygon points="110,99 103,102 109,105" fill="#F5DE10"/>
+              <polygon points="94,114 96.5,123 99,114" fill="#E9232D"/>
+              <polygon points="101,114 103.5,123 106,114" fill="#E9232D"/>
+            </svg>
+          </div>
+
+          <div class="anim-banner-pop -mt-3 px-6 py-1.5 bg-[#F5DE10] border-4 border-[#141318] shadow-[5px_5px_0px_#141318]">
+            <span class="font-comic text-3xl text-[#E9232D] tracking-widest" style="text-shadow: 2px 2px 0 #141318;">x_V4mpyr</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAGE 3: LOGIN / ENTER SCREEN -->
+      <div id="stage3Login" class="hidden absolute inset-0 flex items-center justify-center p-5 comic-shell">
+        <div class="w-full max-w-[330px] comic-card p-6 space-y-5 animate-modal-up halftone-pink">
+          <div class="flex flex-col items-center text-center">
+            <div class="gym-brand-stack mb-2">
+              <span class="gym-brand-top text-5xl">VAMPIREs</span>
+              <span class="gym-brand-sub text-3xl">Deen</span>
+            </div>
+            <span class="inline-block px-3 py-0.5 rounded-full bg-[#F5DE10] border-2 border-[#141318] font-mono-num text-[11px] font-extrabold text-[#141318] uppercase tracking-wider">
+              x_V4mpyr Split
+            </span>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="athleteNameInput" class="block text-[11px] font-extrabold uppercase tracking-wider text-[#141318]">Athlete Alias</label>
+            <input id="athleteNameInput" type="text" maxlength="20" placeholder="x_V4mpyr" autocomplete="nickname"
+              class="w-full px-3.5 py-3 rounded-xl bg-[#F2EDEF] border-[3px] border-[#141318] font-bold text-[#141318] text-base placeholder:text-zinc-500 focus:outline-none focus:bg-[#F5DE10]/30 shadow-[3px_3px_0px_#141318]" />
+          </div>
+
+          <div class="flex items-center justify-end">
+            <button type="button" onclick="showStage2LogoPreview()"
+              class="min-h-[44px] px-2 text-xs font-black uppercase tracking-wider text-[#E9232D] underline hover:text-[#141318] transition-colors">
+              See x_V4mpyr Logo
+            </button>
+          </div>
+
+          <button type="button" onclick="handleEnterApp(event)"
+            class="w-full min-h-[48px] py-3.5 rounded-xl bg-[#E9232D] text-[#F2EDEF] font-comic text-2xl tracking-wider comic-btn hover:brightness-110">
+            ENTER THE CRYPT
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 1. 3-COLUMN COMIC HEADER (Dynamic Island Safe!)           -->
+    <!-- ========================================================= -->
+    <header class="relative shrink-0 bg-[#141318] border-b-[3px] border-[#141318] z-20 text-[#F2EDEF] safe-top-header">
+      <div class="grid grid-cols-12 items-stretch min-h-[72px]">
+
+        <!-- Left: Live Clock / Rest Timer Toggle -->
+        <button id="clockBtn" type="button" onclick="handleClockTap(event)" title="Tap to start/stop 90s Rest Timer"
+          class="col-span-3 min-h-[44px] border-r-2 border-white/15 px-1.5 py-2 flex flex-col items-center justify-center hover:bg-white/10 active:bg-white/15 transition-colors">
+          <div class="flex items-center gap-1">
+            <span id="clockActiveDot" class="hidden w-1.5 h-1.5 rounded-full bg-[#E9232D] rest-live-dot"></span>
+            <span class="text-[9px] uppercase tracking-[0.14em] text-[#FFC0E8] font-bold">Clock</span>
+          </div>
+          <span id="liveClock" class="font-mono-num text-[11px] font-bold text-[#F2EDEF] tracking-tight mt-0.5">00:00:00</span>
+          <span id="restTimerPill" class="mt-1 px-1.5 py-0.5 rounded bg-[#E9232D] border border-[#F2EDEF]/40 font-mono-num text-[9px] text-[#F2EDEF] font-extrabold tracking-wider">
+            90s
+          </span>
+        </button>
+
+        <!-- Center: Stacked VAMPIREs / Deen Brand -->
+        <div class="col-span-6 px-2 py-1.5 flex flex-col items-center justify-center">
+          <div class="gym-brand-stack">
+            <span class="gym-brand-top text-[27px]">VAMPIREs</span>
+            <span class="gym-brand-sub text-[18px]">Deen</span>
+          </div>
+          <span id="headerAthleteTag" class="font-mono-num text-[9px] text-[#0BC9DD] font-bold tracking-widest mt-0.5">x_V4mpyr</span>
+        </div>
+
+        <!-- Right: Stats & Settings -->
+        <div class="col-span-3 border-l-2 border-white/15 grid grid-cols-2">
+          <button type="button" onclick="openStatsModal(event)" title="Weekly Report" aria-label="Weekly Report"
+            class="min-h-[44px] flex flex-col items-center justify-center hover:bg-white/10 active:bg-white/15 transition-colors border-r border-white/10">
+            <svg class="w-4 h-4 text-[#F5DE10]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/>
+            </svg>
+            <span class="text-[8px] uppercase font-bold text-[#F2EDEF]/85 mt-0.5">Stats</span>
+          </button>
+          <button type="button" onclick="openSettingsModal(event)" title="Settings & Backup" aria-label="Settings and Backup"
+            class="min-h-[44px] flex flex-col items-center justify-center hover:bg-white/10 active:bg-white/15 transition-colors">
+            <svg class="w-4 h-4 text-[#FFC0E8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span class="text-[8px] uppercase font-bold text-[#F2EDEF]/85 mt-0.5">Gear</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Rest Timer Control Bar (Presets 60s/90s/180s + -15s/+30s + Pause/Skip + Progress Bar) -->
+      <div id="restControlBar" class="hidden bg-[#E9232D] border-t-2 border-[#141318] text-[#F2EDEF]">
+        <div class="px-2.5 py-1.5 flex items-center justify-between gap-1.5 flex-wrap">
+          <div class="flex items-center gap-1.5">
+            <span class="font-mono-num text-[10px] font-extrabold uppercase tracking-wider">Rest</span>
+            <span id="restBarCountdown" class="font-mono-num text-sm font-black bg-[#141318] text-[#F5DE10] px-2 py-0.5 rounded">01:30</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <button type="button" onclick="adjustRestTimer(-15)" class="min-w-[34px] min-h-[30px] px-1.5 rounded bg-[#141318] text-[10px] font-mono-num font-bold active:scale-95">-15</button>
+            <button type="button" onclick="adjustRestTimer(30)" class="min-w-[34px] min-h-[30px] px-1.5 rounded bg-[#141318] text-[10px] font-mono-num font-bold active:scale-95">+30</button>
+            <button type="button" id="restPauseBtn" onclick="togglePauseRestTimer()" class="min-h-[30px] px-2 rounded bg-[#F5DE10] text-[#141318] text-[10px] font-extrabold uppercase active:scale-95">Pause</button>
+            <button type="button" onclick="stopRestTimer()" class="min-h-[30px] px-2 rounded bg-[#F2EDEF] text-[#141318] text-[10px] font-extrabold uppercase active:scale-95">Skip</button>
+          </div>
+        </div>
+        <div class="px-2.5 pb-1.5 grid grid-cols-3 gap-1.5">
+          <button type="button" onclick="startRestTimer(60)" class="min-h-[28px] rounded bg-[#141318]/65 text-[10px] font-mono-num font-bold active:scale-95">60s</button>
+          <button type="button" onclick="startRestTimer(90)" class="min-h-[28px] rounded bg-[#141318]/65 text-[10px] font-mono-num font-bold active:scale-95">90s</button>
+          <button type="button" onclick="startRestTimer(180)" class="min-h-[28px] rounded bg-[#141318]/65 text-[10px] font-mono-num font-bold active:scale-95">180s</button>
+        </div>
+        <div class="w-full h-1.5 bg-[#141318]/40 overflow-hidden">
+          <div id="restProgressFill" class="h-full bg-[#F5DE10] transition-all duration-1000 linear" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <!-- Comic Vampire Red Drips -->
+      <svg class="w-full h-3 overflow-visible pointer-events-none block -mb-3" viewBox="0 0 400 12" preserveAspectRatio="none">
+        <path class="drip-1" d="M 48 0 L 56 0 Q 54.5 7 52 10.5 Q 49.5 7 48 0 Z" fill="#E9232D" stroke="#141318" stroke-width="1.2"/>
+        <path class="drip-2" d="M 142 0 L 149 0 Q 147.8 8 145.5 11.5 Q 143.2 8 142 0 Z" fill="#E9232D" stroke="#141318" stroke-width="1.2"/>
+        <path class="drip-3" d="M 248 0 L 256 0 Q 254.5 6 252 9.5 Q 249.5 6 248 0 Z" fill="#E9232D" stroke="#141318" stroke-width="1.2"/>
+        <path class="drip-4" d="M 336 0 L 343 0 Q 341.8 7 339.5 10.5 Q 337.2 7 336 0 Z" fill="#E9232D" stroke="#141318" stroke-width="1.2"/>
+      </svg>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- 2. HORIZONTAL DAY STRIP                                   -->
+    <!-- ========================================================= -->
+    <nav aria-label="Workout Days" class="shrink-0 halftone-pink border-b-[3px] border-[#141318] px-2 pt-3.5 pb-2 z-10">
+      <div id="dayTabsContainer" class="grid grid-cols-7 gap-1"></div>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- 3. SCROLLABLE WORKOUT / FRIDAY REPORT AREA                -->
+    <!-- ========================================================= -->
+    <main id="workoutMainArea" class="flex-1 overflow-y-auto vamp-scroll px-3.5 pt-3.5 pb-8 space-y-3.5 relative z-10">
+      <!-- Dynamic Content -->
+    </main>
+
+    <!-- Floating Quick-Top Pill (Appears when scrolled down) -->
+    <button id="scrollTopPill" type="button" onclick="scrollWorkoutTop()" aria-label="Scroll to top"
+      class="hidden fixed right-4 sm:absolute sm:right-4 z-30 w-11 h-11 rounded-full bg-[#F5DE10] border-2 border-[#141318] shadow-[3px_3px_0px_#141318] flex items-center justify-center text-[#141318] font-black text-base active:scale-90 transition-transform"
+      style="bottom: calc(max(env(safe-area-inset-bottom, 0px), 10px) + 78px);">
+      ↑
+    </button>
+
+    <!-- ========================================================= -->
+    <!-- 4. FIXED BOTTOM NAV (Home Indicator Safe!)                -->
+    <!-- ========================================================= -->
+    <footer class="shrink-0 bg-[#141318] border-t-[3px] border-[#141318] grid grid-cols-12 min-h-[68px] safe-bottom-nav z-20">
+      <button type="button" onclick="navigateDay(-1, event)" aria-label="Previous Day"
+        class="col-span-4 min-h-[48px] px-3 py-2 flex items-center justify-center gap-1 text-[#F2EDEF] hover:text-[#F5DE10] active:scale-95 transition-all">
+        <svg class="w-4 h-4 text-[#0BC9DD]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        <span class="font-comic text-xl tracking-wider">Prev</span>
+      </button>
+
+      <button type="button" onclick="goHomeToday(event)" aria-label="Go to Today"
+        class="col-span-4 min-h-[48px] px-2 py-1 flex flex-col items-center justify-center active:scale-95 transition-all">
+        <div class="w-11 h-11 rounded-xl bg-[#F5DE10] border-2 border-[#141318] flex items-center justify-center shadow-[2px_2px_0px_#E9232D]">
+          <svg class="w-5 h-5 text-[#141318]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20h14V9.5" />
+          </svg>
+        </div>
+        <span class="text-[8px] font-black uppercase tracking-widest text-[#FFC0E8] mt-0.5">Today</span>
+      </button>
+
+      <button type="button" onclick="navigateDay(1, event)" aria-label="Next Day"
+        class="col-span-4 min-h-[48px] px-3 py-2 flex items-center justify-center gap-1 text-[#F2EDEF] hover:text-[#F5DE10] active:scale-95 transition-all">
+        <span class="font-comic text-xl tracking-wider">Next</span>
+        <svg class="w-4 h-4 text-[#0BC9DD]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- QUICK REPORT MODAL (Star Icon)                            -->
+    <!-- ========================================================= -->
+    <div id="statsModal" role="dialog" aria-modal="true" aria-labelledby="statsModalTitle" onclick="handleBackdropClick(event, closeStatsModal)"
+      class="hidden fixed inset-0 z-50 bg-black/75 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="w-full max-w-[430px] comic-card rounded-b-none sm:rounded-2xl overflow-hidden animate-modal-up safe-bottom-nav bg-[#F2EDEF]">
+        <div class="px-4 py-3 bg-[#141318] text-[#F2EDEF] flex items-center justify-between">
+          <h2 id="statsModalTitle" class="font-comic text-2xl tracking-wider text-[#F5DE10]">Weekly Overview</h2>
+          <button type="button" onclick="closeStatsModal()" aria-label="Close Weekly Overview" class="w-11 h-11 rounded-lg bg-[#E9232D] text-[#F2EDEF] font-black text-sm border-2 border-[#F2EDEF]">✕</button>
+        </div>
+        <div id="modalContentArea" class="p-4 space-y-3 bg-[#F2EDEF]"></div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SETTINGS & BACKUP MODAL (Gear Icon)                       -->
+    <!-- ========================================================= -->
+    <div id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle" onclick="handleBackdropClick(event, closeSettingsModal)"
+      class="hidden fixed inset-0 z-50 bg-black/75 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="w-full max-w-[430px] comic-card rounded-b-none sm:rounded-2xl overflow-hidden animate-modal-up safe-bottom-nav bg-[#F2EDEF]">
+        <div class="px-4 py-3 bg-[#141318] text-[#F2EDEF] flex items-center justify-between">
+          <h2 id="settingsModalTitle" class="font-comic text-2xl tracking-wider text-[#0BC9DD]">Settings & Backup</h2>
+          <button type="button" onclick="closeSettingsModal()" aria-label="Close Settings" class="w-11 h-11 rounded-lg bg-[#E9232D] text-[#F2EDEF] font-black text-sm border-2 border-[#F2EDEF]">✕</button>
+        </div>
+        <div class="p-4 space-y-3 bg-[#F2EDEF]">
+          <div class="flex items-center justify-between p-3 rounded-xl bg-white border-2 border-[#141318]">
+            <div>
+              <div class="text-xs font-black uppercase text-[#141318]">Rest Timer Beep</div>
+              <div class="text-[10px] font-semibold text-zinc-600">Play subtle audio alert when rest ends</div>
+            </div>
+            <button type="button" id="soundToggleBtn" onclick="toggleSoundSetting()"
+              class="min-w-[56px] min-h-[44px] px-3.5 py-2 rounded-lg border-2 border-[#141318] font-mono-num text-xs font-black">
+              ON
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="exportBackupJSON()"
+              class="min-h-[44px] py-3.5 rounded-xl bg-[#0BC9DD] text-[#141318] font-black text-xs uppercase tracking-wider comic-btn">
+              Export JSON
+            </button>
+            <label class="min-h-[44px] py-3.5 rounded-xl bg-[#F5DE10] text-[#141318] font-black text-xs uppercase tracking-wider comic-btn text-center cursor-pointer flex items-center justify-center">
+              Import JSON
+              <input id="importJsonInput" type="file" accept="application/json,.json" onchange="importBackupJSON(event)" class="hidden" />
+            </label>
+          </div>
+
+          <button type="button" onclick="replayIntroAndLogout()"
+            class="w-full min-h-[44px] py-3.5 rounded-xl bg-[#FFC0E8] text-[#141318] font-black text-xs uppercase tracking-wider comic-btn">
+            Replay Intro / Logout
+          </button>
+
+          <button type="button" onclick="closeSettingsModal(); openResetModal();"
+            class="w-full min-h-[44px] py-3.5 rounded-xl bg-[#E9232D] text-[#F2EDEF] font-black text-xs uppercase tracking-wider comic-btn">
+            Reset Week Cycle
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ADD EXERCISE MODAL                                        -->
+    <!-- ========================================================= -->
+    <div id="addExerciseModal" role="dialog" aria-modal="true" aria-labelledby="addExModalTitle" onclick="handleBackdropClick(event, closeAddExerciseModal)"
+      class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+      <div class="w-full max-w-[340px] comic-card overflow-hidden animate-modal-up">
+        <div class="px-4 py-3 bg-[#141318] text-[#F2EDEF] flex items-center justify-between">
+          <h3 id="addExModalTitle" class="font-comic text-xl tracking-wider text-[#F5DE10]">Add Exercise</h3>
+          <button type="button" onclick="closeAddExerciseModal()" aria-label="Close Add Exercise" class="w-11 h-11 rounded bg-[#E9232D] text-white text-sm font-black">✕</button>
+        </div>
+        <div class="p-4 space-y-3 bg-[#F2EDEF]">
+          <div>
+            <label for="newExName" class="text-[10px] font-extrabold uppercase text-[#141318]">Exercise Name</label>
+            <input id="newExName" type="text" placeholder="e.g. Cable Crunch"
+              class="w-full mt-1 px-3 py-2.5 rounded-lg bg-white border-2 border-[#141318] text-base font-bold text-[#141318] focus:outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="newExTier" class="text-[10px] font-extrabold uppercase text-[#141318]">Tier</label>
+              <select id="newExTier" class="w-full mt-1 px-2.5 py-2.5 rounded-lg bg-white border-2 border-[#141318] text-base font-bold text-[#141318]">
+                <option value="S+">S+ (Heavy)</option>
+                <option value="S" selected>S</option>
+                <option value="A">A</option>
+                <option value="Cardio">Cardio</option>
+              </select>
+            </div>
+            <div>
+              <label for="newExSets" class="text-[10px] font-extrabold uppercase text-[#141318]">Sets</label>
+              <input id="newExSets" type="number" min="1" max="10" value="3" inputmode="numeric"
+                class="w-full mt-1 px-3 py-2.5 rounded-lg bg-white border-2 border-[#141318] text-base font-mono-num font-bold text-[#141318]" />
+            </div>
+          </div>
+          <div>
+            <label for="newExNote" class="text-[10px] font-extrabold uppercase text-[#141318]">Form Cue / Note (optional)</label>
+            <input id="newExNote" type="text" placeholder="e.g. Pause 1s at bottom"
+              class="w-full mt-1 px-3 py-2.5 rounded-lg bg-white border-2 border-[#141318] text-base font-semibold text-[#141318] focus:outline-none" />
+          </div>
+          <button type="button" onclick="confirmAddExercise()"
+            class="w-full min-h-[44px] py-3 rounded-xl bg-[#E9232D] text-[#F2EDEF] font-black text-xs uppercase tracking-wider comic-btn">
+            Add to Day
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- EDIT EXERCISE MODAL (Cue/Note + Delete)                   -->
+    <!-- ========================================================= -->
+    <div id="editExerciseModal" role="dialog" aria-modal="true" aria-labelledby="editExTitle" onclick="handleBackdropClick(event, closeEditExerciseModal)"
+      class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+      <div class="w-full max-w-[340px] comic-card overflow-hidden animate-modal-up">
+        <div class="px-4 py-3 bg-[#141318] text-[#F2EDEF] flex items-center justify-between">
+          <h3 id="editExTitle" class="font-comic text-xl tracking-wider text-[#FFC0E8] truncate pr-2">Edit Exercise</h3>
+          <button type="button" onclick="closeEditExerciseModal()" aria-label="Close Edit Exercise" class="w-11 h-11 rounded bg-[#E9232D] text-white text-sm font-black">✕</button>
+        </div>
+        <div class="p-4 space-y-3 bg-[#F2EDEF]">
+          <div>
+            <label for="editExNote" class="text-[10px] font-extrabold uppercase text-[#141318]">Form Cue / Note</label>
+            <input id="editExNote" type="text" placeholder="e.g. Slow eccentric"
+              class="w-full mt-1 px-3 py-2.5 rounded-lg bg-white border-2 border-[#141318] text-base font-semibold text-[#141318] focus:outline-none" />
+          </div>
+          <button type="button" onclick="saveExerciseNote()"
+            class="w-full min-h-[44px] py-3 rounded-xl bg-[#0BC9DD] text-[#141318] font-black text-xs uppercase tracking-wider comic-btn">
+            Save Note
+          </button>
+          <button type="button" onclick="deleteCurrentExercise()"
+            class="w-full min-h-[44px] py-3 rounded-xl bg-[#E9232D] text-[#F2EDEF] font-black text-xs uppercase tracking-wider comic-btn">
+            Delete Exercise
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- RESET CONFIRMATION MODAL                                  -->
+    <!-- ========================================================= -->
+    <div id="resetConfirmModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle" onclick="handleBackdropClick(event, closeResetModal)"
+      class="hidden fixed inset-0 z-[60] bg-black/80 flex items-center justify-center p-4">
+      <div class="w-full max-w-[320px] comic-card p-5 text-center space-y-4 animate-modal-up">
+        <div>
+          <h3 id="resetModalTitle" class="font-comic text-2xl text-[#141318] tracking-wide">Reset Week Cycle?</h3>
+          <p class="text-xs font-semibold text-zinc-700 mt-1.5 leading-relaxed">
+            This clears all Done (✓) and Cross (✗) marks for a fresh week. Your history & weight trend are preserved.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" onclick="closeResetModal()" class="min-h-[44px] py-3 rounded-xl bg-white text-[#141318] text-xs font-extrabold uppercase comic-btn">Cancel</button>
+          <button type="button" onclick="confirmResetWeek()" class="min-h-[44px] py-3 rounded-xl bg-[#E9232D] text-[#F2EDEF] text-xs font-extrabold uppercase comic-btn">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TOAST NOTIFICATION (Safe below Dynamic Island)            -->
+    <!-- ========================================================= -->
+    <div id="toastMsg" class="pointer-events-none fixed left-1/2 -translate-x-1/2 z-[120] opacity-0 transition-all duration-200 px-4 py-2 rounded-full bg-[#141318] border-2 border-[#F5DE10] text-xs font-extrabold text-[#F5DE10] shadow-[3px_3px_0px_#E9232D]" style="top: calc(env(safe-area-inset-top, 0px) + 78px);">
+      Saved
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DEFAULT 7-DAY SPLIT
+    // =========================================================================
+    const DAYS_ORDER = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const WORKOUT_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Sat'];
+    const SCHEMA_VERSION = 2;
+
+    const DEFAULT_SPLIT = {
+      Sun: {
+        dayName: 'Sunday',
+        title: 'Cardio + Shoulder Pump',
+        subtitle: 'Side & Rear Delt Width + Conditioning',
+        exercises: [
+          { id: 'sun-1', name: 'Cable Lateral Raise', tier: 'S', note: 'Sweep wide, control down', sets: ['none', 'none', 'none', 'none'] },
+          { id: 'sun-2', name: 'Reverse Pec Deck', tier: 'S', note: 'Full stretch at front', sets: ['none', 'none', 'none'] },
+          { id: 'sun-3', name: 'Incline Treadmill / StairMaster', tier: 'Cardio', note: 'Steady Zone 2 pace', sets: ['none'] }
+        ]
+      },
+      Mon: {
+        dayName: 'Monday',
+        title: 'Push',
+        subtitle: 'Chest, Shoulders & Triceps',
+        exercises: [
+          { id: 'mon-1', name: 'Machine Chest Press', tier: 'S+', note: 'Pause 1s on stretch', sets: ['none', 'none', 'none'] },
+          { id: 'mon-2', name: 'Seated Cable Pec Flye', tier: 'S', note: 'Squeeze across centerline', sets: ['none', 'none', 'none'] },
+          { id: 'mon-3', name: 'Seated DB Overhead Press', tier: 'A', note: 'Elbows slightly forward', sets: ['none', 'none', 'none'] },
+          { id: 'mon-4', name: 'Cable Lateral Raise', tier: 'S', note: 'Constant tension', sets: ['none', 'none', 'none', 'none'] },
+          { id: 'mon-5', name: 'Overhead Cable Triceps Ext', tier: 'S+', note: 'Deep long-head stretch', sets: ['none', 'none', 'none'] }
+        ]
+      },
+      Tue: {
+        dayName: 'Tuesday',
+        title: 'Pull',
+        subtitle: 'Back Thickness, Width & Arms',
+        exercises: [
+          { id: 'tue-1', name: 'Lat Pulldown', tier: 'S', note: 'Drive elbows to hips', sets: ['none', 'none', 'none'] },
+          { id: 'tue-2', name: 'Chest-Supported / Cable Row', tier: 'S', note: 'Full scapular protraction', sets: ['none', 'none', 'none'] },
+          { id: 'tue-3', name: 'Reverse Pec Deck', tier: 'S', note: 'Lead with pinkies', sets: ['none', 'none', 'none'] },
+          { id: 'tue-4', name: 'Face-Away Bayesian Curl', tier: 'S+', note: 'Keep elbows pinned back', sets: ['none', 'none', 'none'] },
+          { id: 'tue-5', name: 'Preacher Hammer Curl', tier: 'S', note: 'No shoulder swing', sets: ['none', 'none', 'none'] },
+          { id: 'tue-6', name: 'Triceps Pressdown', tier: 'A', note: 'Full lockout at bottom', sets: ['none', 'none', 'none'] }
+        ]
+      },
+      Wed: {
+        dayName: 'Wednesday',
+        title: 'Legs',
+        subtitle: 'Quads, Hamstrings & Glutes',
+        exercises: [
+          { id: 'wed-1', name: 'Hack / Smith Machine Squat', tier: 'S+', note: 'Deep knee flexion', sets: ['none', 'none', 'none'] },
+          { id: 'wed-2', name: 'Seated Hamstring Curl', tier: 'S', note: 'Lock hips down tight', sets: ['none', 'none', 'none'] },
+          { id: 'wed-3', name: 'Bulgarian Split Squat', tier: 'S', note: 'Control balance on descent', sets: ['none', 'none', 'none'] },
+          { id: 'wed-4', name: 'Leg Extension', tier: 'A', note: '1s squeeze at top', sets: ['none', 'none', 'none'] },
+          { id: 'wed-5', name: 'Machine Hip Abduction', tier: 'S', note: 'Lean slightly forward', sets: ['none', 'none', 'none'] }
+        ]
+      },
+      Thu: {
+        dayName: 'Thursday',
+        title: 'Upper Body',
+        subtitle: 'Back Thickness, Incline Chest & Delts',
+        exercises: [
+          { id: 'thu-1', name: 'Cable / Meadows Row', tier: 'S', note: 'Pull low toward hip', sets: ['none', 'none', 'none'] },
+          { id: 'thu-2', name: 'One-Arm Lat Pulldown', tier: 'S', note: 'Rotate wrist inward', sets: ['none', 'none', 'none'] },
+          { id: 'thu-3', name: 'Incline Dumbbell Press', tier: 'A', note: '30-degree bench angle', sets: ['none', 'none', 'none'] },
+          { id: 'thu-4', name: 'Cable Lateral / Y Raise', tier: 'S', note: 'Slow eccentric', sets: ['none', 'none', 'none', 'none'] },
+          { id: 'thu-5', name: 'Barbell Skullcrusher', tier: 'S', note: 'Lower behind crown', sets: ['none', 'none', 'none'] },
+          { id: 'thu-6', name: 'Standing DB / Hammer Curl', tier: 'A', note: 'Full elbow extension', sets: ['none', 'none', 'none'] }
+        ]
+      },
+      Fri: {
+        dayName: 'Friday',
+        title: 'Weekly Report & Rest',
+        subtitle: 'Recovery Hub & Weight Tracker',
+        isReport: true,
+        exercises: []
+      },
+      Sat: {
+        dayName: 'Saturday',
+        title: 'Lower Body & Core',
+        subtitle: 'Posterior Chain, Squats & Abs',
+        exercises: [
+          { id: 'sat-1', name: 'Pendulum / Barbell Back Squat', tier: 'S', note: 'Brace core before descent', sets: ['none', 'none', 'none'] },
+          { id: 'sat-2', name: 'Romanian Deadlift', tier: 'A', note: 'Hinge hips straight back', sets: ['none', 'none', 'none'] },
+          { id: 'sat-3', name: '45-Degree Back Extension', tier: 'S', note: 'Round upper back slightly', sets: ['none', 'none', 'none'] },
+          { id: 'sat-4', name: 'Seated Hamstring Curl', tier: 'S', note: 'Control return', sets: ['none', 'none', 'none'] },
+          { id: 'sat-5', name: 'Cable Crunches / Leg Raises', tier: 'S', note: 'Flex spine, not hips', sets: ['none', 'none', 'none'] }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 2. PERSISTENT STATE (LocalStorage + Schema Migration/Validation)
+    // =========================================================================
+    const STORAGE_KEY = 'vampires_deen_xv4mpyr_v1';
+
+    function getTodayKey() {
+      return DAYS_ORDER[new Date().getDay()];
+    }
+
+    function getShortDate() {
+      return new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    }
+
+    function triggerHaptic(ms = 12) {
+      try {
+        if (navigator && typeof navigator.vibrate === 'function') {
+          navigator.vibrate(ms);
+        }
+      } catch (e) {
+        // Silently ignored on iOS Safari
+      }
+    }
+
+    function sanitizeState(raw) {
+      const base = {
+        schemaVersion: SCHEMA_VERSION,
+        selectedDay: getTodayKey(),
+        athleteName: 'x_V4mpyr',
+        rememberMe: false,
+        soundOn: true,
+        workouts: JSON.parse(JSON.stringify(DEFAULT_SPLIT)),
+        weight: { previous: 82.0, current: 82.0, goal: 68.0, history: [{ date: getShortDate(), value: 82.0 }] },
+        history: []
+      };
+      if (!raw || typeof raw !== 'object') return base;
+
+      const selectedDay = DAYS_ORDER.includes(raw.selectedDay) ? raw.selectedDay : base.selectedDay;
+      const athleteName = typeof raw.athleteName === 'string' && raw.athleteName.trim()
+        ? raw.athleteName.trim().slice(0, 20)
+        : base.athleteName;
+
+      const workouts = {};
+      DAYS_ORDER.forEach(dk => {
+        const incoming = raw.workouts && raw.workouts[dk];
+        const fallback = base.workouts[dk];
+        if (!incoming || typeof incoming !== 'object') {
+          workouts[dk] = fallback;
+          return;
+        }
+        const exList = Array.isArray(incoming.exercises)
+          ? incoming.exercises
+              .filter(ex => ex && typeof ex.name === 'string')
+              .map((ex, i) => ({
+                id: typeof ex.id === 'string' ? ex.id : `${dk.toLowerCase()}-${i + 1}`,
+                name: ex.name.trim(),
+                tier: ['S+', 'S', 'A', 'Cardio'].includes(ex.tier) ? ex.tier : 'S',
+                note: typeof ex.note === 'string' ? ex.note : '',
+                sets: Array.isArray(ex.sets) && ex.sets.length > 0
+                  ? ex.sets.slice(0, 10).map(s => (s === 'done' || s === 'cross') ? s : 'none')
+                  : ['none', 'none', 'none']
+              }))
+          : fallback.exercises;
+
+        workouts[dk] = {
+          dayName: typeof incoming.dayName === 'string' ? incoming.dayName : fallback.dayName,
+          title: typeof incoming.title === 'string' ? incoming.title : fallback.title,
+          subtitle: typeof incoming.subtitle === 'string' ? incoming.subtitle : fallback.subtitle,
+          isReport: Boolean(incoming.isReport || dk === 'Fri'),
+          exercises: exList
+        };
+      });
+
+      const w = raw.weight && typeof raw.weight === 'object' ? raw.weight : base.weight;
+      const prevW = Number.isFinite(Number(w.previous)) && Number(w.previous) > 0 ? +Number(w.previous).toFixed(1) : 82.0;
+      const currW = Number.isFinite(Number(w.current)) && Number(w.current) > 0 ? +Number(w.current).toFixed(1) : prevW;
+      const goalW = Number.isFinite(Number(w.goal)) && Number(w.goal) > 0 ? +Number(w.goal).toFixed(1) : 68.0;
+      const wHist = Array.isArray(w.history)
+        ? w.history.filter(h => h && typeof h.date === 'string' && Number.isFinite(Number(h.value)))
+            .map(h => ({ date: h.date, value: +Number(h.value).toFixed(1) }))
+        : [{ date: getShortDate(), value: currW }];
+
+      const history = Array.isArray(raw.history)
+        ? raw.history.filter(item => item && typeof item.title === 'string' && typeof item.date === 'string')
+        : [];
+
+      return {
+        schemaVersion: SCHEMA_VERSION,
+        selectedDay,
+        athleteName,
+        rememberMe: Boolean(raw.rememberMe),
+        soundOn: raw.soundOn !== false,
+        workouts,
+        weight: { previous: prevW, current: currW, goal: goalW, history: wHist.length ? wHist : [{ date: getShortDate(), value: currW }] },
+        history
+      };
+    }
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('vampires_deen_xvamp1re_v1');
+        if (raw) return sanitizeState(JSON.parse(raw));
+      } catch (e) {
+        console.warn('State load fallback:', e);
+      }
+      return sanitizeState(null);
+    }
+
+    let appState = loadAppState();
+    let slideDirectionClass = '';
+    let sessionStartTime = Date.now();
+    let editingExIndex = null;
+
+    function saveAppState() {
+      try {
+        appState.schemaVersion = SCHEMA_VERSION;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('State save error:', e);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastMsg');
+      if (!el) return;
+      el.textContent = msg;
+      el.style.opacity = '1';
+      el.style.transform = 'translate(-50%, 6px)';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translate(-50%, 0)';
+      }, 1700);
+    }
+
+    // Reused Web AudioContext to prevent iOS Safari context limits
+    let sharedAudioCtx = null;
+    function getAudioContext() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!sharedAudioCtx) sharedAudioCtx = new Ctx();
+      if (sharedAudioCtx.state === 'suspended') {
+        sharedAudioCtx.resume().catch(() => {});
+      }
+      return sharedAudioCtx;
+    }
+
+    function playBeep() {
+      if (!appState.soundOn) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.32);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.32);
+      } catch (e) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    // =========================================================================
+    // 3. 3-STAGE LAUNCH SEQUENCE
+    // =========================================================================
+    function showStage2LogoPreview() {
+      const s1 = document.getElementById('stage1Chomp');
+      const s2 = document.getElementById('stage2Logo');
+      const s3 = document.getElementById('stage3Login');
+      s1.classList.add('hidden');
+      s3.classList.add('hidden');
+      s2.classList.remove('hidden');
+      s2.style.opacity = '1';
+
+      setTimeout(() => {
+        s2.classList.add('hidden');
+        s3.classList.remove('hidden');
+      }, 2400);
+    }
+
+    function runLaunchSequence() {
+      const overlay = document.getElementById('introOverlay');
+      const s1 = document.getElementById('stage1Chomp');
+      const s2 = document.getElementById('stage2Logo');
+      const s3 = document.getElementById('stage3Login');
+
+      overlay.classList.remove('hidden');
+      s1.classList.remove('hidden');
+      s2.classList.add('hidden');
+      s3.classList.add('hidden');
+
+      s1.style.animation = 'none';
+      void s1.offsetHeight;
+      s1.style.animation = '';
+
+      setTimeout(() => {
+        s1.classList.add('hidden');
+        s2.classList.remove('hidden');
+        s2.style.opacity = '1';
+      }, 1350);
+
+      setTimeout(() => {
+        s2.classList.add('hidden');
+        s3.classList.remove('hidden');
+        const nameInput = document.getElementById('athleteNameInput');
+        if (nameInput && !nameInput.value) {
+          nameInput.value = appState.athleteName || 'x_V4mpyr';
+        }
+      }, 3650);
+    }
+
+    function updateHeaderAthleteTag() {
+      const tag = document.getElementById('headerAthleteTag');
+      if (tag) tag.textContent = appState.athleteName || 'x_V4mpyr';
+    }
+
+    function handleEnterApp(event) {
+      triggerHaptic(18);
+      getAudioContext(); // Unlock audio on first user gesture for iOS Safari
+      if (event) {
+        spawnTapRing(event.clientX, event.clientY);
+        spawnSparks(event.clientX, event.clientY, 16, '#E9232D');
+      }
+      const nameInput = document.getElementById('athleteNameInput');
+      const val = nameInput ? nameInput.value.trim() : '';
+      appState.athleteName = val || 'x_V4mpyr';
+      appState.rememberMe = false;
+      saveAppState();
+      updateHeaderAthleteTag();
+
+      const s1 = document.getElementById('stage1Chomp');
+      const s2 = document.getElementById('stage2Logo');
+      const s3 = document.getElementById('stage3Login');
+      s3.classList.add('hidden');
+      s2.classList.add('hidden');
+      s1.classList.remove('hidden');
+
+      s1.classList.remove('anim-chomp-shake');
+      void s1.offsetWidth;
+      s1.classList.add('anim-chomp-shake');
+
+      setTimeout(() => {
+        document.getElementById('introOverlay').classList.add('hidden');
+        s1.classList.add('hidden');
+        showToast(`Welcome, ${appState.athleteName}!`);
+      }, 1150);
+    }
+
+    function replayIntroAndLogout() {
+      closeSettingsModal();
+      appState.rememberMe = false;
+      saveAppState();
+      runLaunchSequence();
+    }
+
+    // =========================================================================
+    // 4. LIVE CLOCK, SESSION TIMER & SMART REST TIMER
+    // =========================================================================
+    function updateLiveClock() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      const el = document.getElementById('liveClock');
+      if (el) el.textContent = `${h}:${m}:${s}`;
+
+      const sessEl = document.getElementById('sessionTimerBadge');
+      if (sessEl) {
+        const elapsedSec = Math.floor((Date.now() - sessionStartTime) / 1000);
+        sessEl.textContent = formatMMSS(elapsedSec);
+      }
+    }
+    setInterval(updateLiveClock, 1000);
+    updateLiveClock();
+
+    let restRemaining = 0;
+    let restTotal = 90;
+    let restInterval = null;
+    let restPaused = false;
+
+    function formatMMSS(sec) {
+      const safe = Math.max(0, sec);
+      const m = String(Math.floor(safe / 60)).padStart(2, '0');
+      const s = String(safe % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function handleClockTap(event) {
+      triggerHaptic(10);
+      getAudioContext();
+      if (event) spawnTapRing(event.clientX, event.clientY);
+      if (restInterval) stopRestTimer();
+      else startRestTimer(90);
+    }
+
+    function syncRestTimerUI() {
+      const pill = document.getElementById('restTimerPill');
+      const bar = document.getElementById('restControlBar');
+      const barCd = document.getElementById('restBarCountdown');
+      const pauseBtn = document.getElementById('restPauseBtn');
+      const fill = document.getElementById('restProgressFill');
+      const activeDot = document.getElementById('clockActiveDot');
+
+      if (!restInterval) {
+        if (pill) pill.textContent = '90s';
+        if (bar) bar.classList.add('hidden');
+        if (activeDot) activeDot.classList.add('hidden');
+        if (fill) fill.style.width = '100%';
+        return;
+      }
+      if (pill) pill.textContent = formatMMSS(restRemaining);
+      if (bar) bar.classList.remove('hidden');
+      if (activeDot) activeDot.classList.remove('hidden');
+      if (barCd) barCd.textContent = formatMMSS(restRemaining);
+      if (pauseBtn) pauseBtn.textContent = restPaused ? 'Resume' : 'Pause';
+      if (fill) {
+        const pct = restTotal > 0 ? Math.max(0, Math.min(100, (restRemaining / restTotal) * 100)) : 0;
+        fill.style.width = `${pct}%`;
+      }
+    }
+
+    function startRestTimer(seconds = 90) {
+      if (restInterval) clearInterval(restInterval);
+      restTotal = seconds;
+      restRemaining = seconds;
+      restPaused = false;
+      syncRestTimerUI();
+
+      restInterval = setInterval(() => {
+        if (restPaused) return;
+        restRemaining--;
+        if (restRemaining <= 0) {
+          stopRestTimer();
+          triggerHaptic(30);
+          playBeep();
+          showToast('Rest Complete — Go!');
+          return;
+        }
+        syncRestTimerUI();
+      }, 1000);
+    }
+
+    function adjustRestTimer(delta) {
+      if (!restInterval) return;
+      restRemaining = Math.max(5, restRemaining + delta);
+      if (restRemaining > restTotal) restTotal = restRemaining;
+      syncRestTimerUI();
+    }
+
+    function togglePauseRestTimer() {
+      if (!restInterval) return;
+      restPaused = !restPaused;
+      syncRestTimerUI();
+    }
+
+    function stopRestTimer() {
+      if (restInterval) clearInterval(restInterval);
+      restInterval = null;
+      restRemaining = 0;
+      restPaused = false;
+      syncRestTimerUI();
+    }
+
+    // =========================================================================
+    // 5. SUBTLE PARTICLE VFX & TAP RINGS
+    // =========================================================================
+    const vfxCanvas = document.getElementById('vfxCanvas');
+    const vfxCtx = vfxCanvas.getContext('2d');
+    let cw = vfxCanvas.width = window.innerWidth;
+    let ch = vfxCanvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      cw = vfxCanvas.width = window.innerWidth;
+      ch = vfxCanvas.height = window.innerHeight;
+    });
+
+    let sparks = [];
+
+    function spawnSparks(x, y, count = 12, color = '#E9232D') {
+      if (!x && !y) return;
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const spd = Math.random() * 3.4 + 1.1;
+        sparks.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 0.5,
+          r: Math.random() * 3 + 1.2,
+          life: 1,
+          decay: Math.random() * 0.04 + 0.03,
+          color
+        });
+      }
+    }
+
+    function spawnTapRing(x, y) {
+      if (!x && !y) return;
+      const ring = document.createElement('div');
+      ring.className = 'tap-ring';
+      ring.style.left = `${x - 17}px`;
+      ring.style.top = `${y - 17}px`;
+      document.body.appendChild(ring);
+      setTimeout(() => ring.remove(), 400);
+    }
+
+    function runVfxLoop() {
+      vfxCtx.clearRect(0, 0, cw, ch);
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx; s.y += s.vy; s.vy += 0.12; s.life -= s.decay;
+        if (s.life <= 0) { sparks.splice(i, 1); continue; }
+        vfxCtx.beginPath();
+        vfxCtx.arc(s.x, s.y, s.r * s.life, 0, Math.PI * 2);
+        vfxCtx.fillStyle = s.color;
+        vfxCtx.globalAlpha = s.life;
+        vfxCtx.fill();
+        vfxCtx.globalAlpha = 1;
+      }
+      requestAnimationFrame(runVfxLoop);
+    }
+
+    // =========================================================================
+    // 6. STATS HELPERS
+    // =========================================================================
+    function getDayStats(dayKey) {
+      const day = appState.workouts[dayKey];
+      let total = 0, done = 0, cross = 0, exTotal = 0, exDone = 0;
+      if (day && day.exercises) {
+        exTotal = day.exercises.length;
+        day.exercises.forEach(ex => {
+          const allDone = ex.sets.length > 0 && ex.sets.every(st => st === 'done');
+          if (allDone) exDone++;
+          ex.sets.forEach(st => {
+            total++;
+            if (st === 'done') done++;
+            else if (st === 'cross') cross++;
+          });
+        });
+      }
+      return { total, done, cross, exTotal, exDone };
+    }
+
+    function getWeeklyStats() {
+      let totalSets = 0, doneSets = 0, crossSets = 0, totalEx = 0, doneEx = 0, activeDays = 0;
+      WORKOUT_DAYS.forEach(d => {
+        const st = getDayStats(d);
+        totalSets += st.total;
+        doneSets += st.done;
+        crossSets += st.cross;
+        totalEx += st.exTotal;
+        doneEx += st.exDone;
+        if (st.done > 0) activeDays++;
+      });
+      const pct = totalSets > 0 ? Math.round((doneSets / totalSets) * 100) : 0;
+      return { totalSets, doneSets, crossSets, totalEx, doneEx, activeDays, pct };
+    }
+
+    function getStreakCount() {
+      return appState.history.length;
+    }
+
+    // =========================================================================
+    // 7. RENDER DAY TABS
+    // =========================================================================
+    function renderDayTabs() {
+      const container = document.getElementById('dayTabsContainer');
+      const todayKey = getTodayKey();
+
+      container.innerHTML = DAYS_ORDER.map(dayKey => {
+        const isSelected = appState.selectedDay === dayKey;
+        const isToday = todayKey === dayKey;
+        const isFri = dayKey === 'Fri';
+        const st = getDayStats(dayKey);
+        const dayDone = !isFri && st.total > 0 && st.done === st.total;
+
+        return `
+          <button type="button" onclick="selectDay('${dayKey}', '')"
+            class="min-h-[44px] py-2 rounded-xl flex flex-col items-center justify-center transition-all border-2
+            ${isSelected
+              ? 'bg-[#F5DE10] border-[#141318] text-[#141318] shadow-[2px_2px_0px_#141318] -translate-y-0.5'
+              : 'bg-[#F2EDEF] border-[#141318] text-[#141318] opacity-90 hover:opacity-100'}">
+            <span class="font-mono-num text-[11px] font-extrabold">${dayKey}</span>
+            <div class="mt-0.5 h-2 flex items-center justify-center">
+              ${isFri
+                ? `<span class="text-[10px] leading-none text-[#E9232D] font-black">★</span>`
+                : dayDone
+                  ? `<span class="w-2 h-2 rounded-full bg-[#E9232D] border border-[#141318]"></span>`
+                  : isToday
+                    ? `<span class="w-1.5 h-1.5 rounded-full bg-[#0BC9DD] border border-[#141318]"></span>`
+                    : `<span class="w-1.5 h-1.5"></span>`
+              }
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 8. SURGICAL IN-PLACE DOM UPDATES
+    // =========================================================================
+    function updateDayHeaderInPlace() {
+      const dayKey = appState.selectedDay;
+      if (dayKey === 'Fri') return;
+      const st = getDayStats(dayKey);
+      const pct = st.total > 0 ? Math.round((st.done / st.total) * 100) : 0;
+      const isDayComplete = st.total > 0 && st.done === st.total;
+
+      const card = document.getElementById('dayHeaderCard');
+      if (card) card.className = `comic-card p-4 ${isDayComplete ? 'comic-card-done' : ''}`;
+
+      const pctEl = document.getElementById('dayPctText');
+      if (pctEl) pctEl.textContent = `${pct}%`;
+
+      const setsEl = document.getElementById('daySetsText');
+      if (setsEl) setsEl.textContent = `${st.done}/${st.total} sets`;
+
+      const barEl = document.getElementById('dayProgressBar');
+      if (barEl) barEl.style.width = `${pct}%`;
+
+      const bannerEl = document.getElementById('dayCompleteBanner');
+      if (bannerEl) bannerEl.classList.toggle('hidden', !isDayComplete);
+    }
+
+    function updateExerciseCardHeaderInPlace(exIdx) {
+      const dayKey = appState.selectedDay;
+      const ex = appState.workouts[dayKey].exercises[exIdx];
+      if (!ex) return;
+      const allExDone = ex.sets.length > 0 && ex.sets.every(s => s === 'done');
+
+      const card = document.getElementById(`ex-card-${exIdx}`);
+      if (card) card.className = `comic-card overflow-hidden ${allExDone ? 'comic-card-done' : ''}`;
+
+      const badge = document.getElementById(`ex-setcount-${exIdx}`);
+      if (badge) badge.textContent = `${ex.sets.length} ${ex.sets.length === 1 ? 'SET' : 'SETS'}`;
+
+      const allBtn = document.getElementById(`ex-allbtn-${exIdx}`);
+      if (allBtn) {
+        allBtn.className = `ml-0.5 px-2.5 min-h-[36px] rounded-lg text-[10px] font-black border-2 border-[#141318] transition-all active:scale-95 ${
+          allExDone ? 'bg-[#E9232D] text-[#F2EDEF]' : 'bg-[#F5DE10] text-[#141318]'
+        }`;
+      }
+    }
+
+    function buildSingleSetRowInner(exIdx, setIdx, status) {
+      const isDone = status === 'done';
+      const isCross = status === 'cross';
+      return `
+        ${isCross ? `<div class="crimson-slash-line"></div>` : ''}
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="font-mono-num text-xs font-extrabold ${isDone ? 'text-[#E9232D]' : isCross ? 'text-zinc-500' : 'text-[#141318]'}">
+            Set ${setIdx + 1}
+          </span>
+          ${isDone ? `<span class="text-[9px] uppercase font-black px-1.5 py-0.5 rounded bg-[#E9232D] text-[#F2EDEF]">Done</span>` : ''}
+          ${isCross ? `<span class="text-[9px] uppercase font-black px-1.5 py-0.5 rounded bg-[#141318] text-[#F2EDEF]">Skip</span>` : ''}
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="setRowStatus(${exIdx}, ${setIdx}, 'done', event)" aria-label="Mark Set ${setIdx + 1} Done"
+            class="w-11 h-11 rounded-xl flex items-center justify-center font-black text-base border-2 border-[#141318] transition-transform active:scale-90
+            ${isDone ? 'bg-[#E9232D] text-[#F2EDEF] shadow-[2px_2px_0px_#141318] animate-check-pop' : 'bg-white text-[#141318] hover:bg-[#FFC0E8]'}">
+            ✓
+          </button>
+          <button type="button" onclick="setRowStatus(${exIdx}, ${setIdx}, 'cross', event)" aria-label="Mark Set ${setIdx + 1} Skipped"
+            class="w-11 h-11 rounded-xl flex items-center justify-center font-black text-base border-2 border-[#141318] transition-transform active:scale-90
+            ${isCross ? 'bg-[#141318] text-[#F5DE10] shadow-[2px_2px_0px_#E9232D] animate-check-pop' : 'bg-white text-[#141318] hover:bg-zinc-200'}">
+            ✗
+          </button>
+        </div>
+      `;
+    }
+
+    function updateSetRowInPlace(exIdx, setIdx) {
+      const row = document.getElementById(`set-row-${exIdx}-${setIdx}`);
+      if (!row) return;
+      const status = appState.workouts[appState.selectedDay].exercises[exIdx].sets[setIdx];
+      const isDone = status === 'done';
+      const isCross = status === 'cross';
+      row.className = `relative flex items-center justify-between px-3 py-2 rounded-xl border-2 border-[#141318] transition-colors ${
+        isDone ? 'bg-[#FFC0E8]' : isCross ? 'bg-zinc-200 opacity-80' : 'bg-white'
+      }`;
+      row.innerHTML = buildSingleSetRowInner(exIdx, setIdx, status);
+    }
+
+    function renderExerciseSetsContainerInPlace(exIdx) {
+      const container = document.getElementById(`ex-sets-${exIdx}`);
+      if (!container) return;
+      const sets = appState.workouts[appState.selectedDay].exercises[exIdx].sets;
+      container.innerHTML = sets.map((status, setIdx) => {
+        const isDone = status === 'done';
+        const isCross = status === 'cross';
+        return `
+          <div id="set-row-${exIdx}-${setIdx}" class="relative flex items-center justify-between px-3 py-2 rounded-xl border-2 border-[#141318] transition-colors ${
+            isDone ? 'bg-[#FFC0E8]' : isCross ? 'bg-zinc-200 opacity-80' : 'bg-white'
+          }">
+            ${buildSingleSetRowInner(exIdx, setIdx, status)}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 9. FRIDAY WEEKLY REPORT & WEIGHT TRACKER
+    // =========================================================================
+    function buildSparklineSVG(history) {
+      if (!history || history.length < 2) {
+        return `<div class="text-[11px] font-semibold text-zinc-600 text-center py-3">Log at least 2 weigh-ins to view your trend chart.</div>`;
+      }
+      const vals = history.slice(-8).map(h => h.value);
+      const min = Math.min(...vals) - 0.5;
+      const max = Math.max(...vals) + 0.5;
+      const range = Math.max(max - min, 1);
+      const w = 300, h = 64, padX = 14, padY = 12;
+
+      const pts = vals.map((v, i) => {
+        const x = padX + (i / (vals.length - 1)) * (w - padX * 2);
+        const y = h - padY - ((v - min) / range) * (h - padY * 2);
+        return { x, y };
+      });
+
+      const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+      const areaPath = `${linePath} L ${pts[pts.length - 1].x.toFixed(1)} ${h} L ${pts[0].x.toFixed(1)} ${h} Z`;
+
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-16 overflow-visible">
+          <path d="${areaPath}" fill="rgba(233, 35, 45, 0.22)"/>
+          <path d="${linePath}" fill="none" stroke="#141318" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          ${pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#F5DE10" stroke="#141318" stroke-width="2"/>`).join('')}
+        </svg>
+      `;
+    }
+
+    function updateWeightUIInPlace() {
+      const wd = appState.weight;
+      const delta = +(wd.current - wd.previous).toFixed(1);
+      const toGoal = +(wd.current - wd.goal).toFixed(1);
+      const deltaText = delta === 0 ? '0.0 kg' : delta < 0 ? `${delta.toFixed(1)} kg` : `+${delta.toFixed(1)} kg`;
+
+      const deltaBadge = document.getElementById('weightDeltaBadge');
+      if (deltaBadge) {
+        deltaBadge.textContent = deltaText;
+        deltaBadge.className = `px-2.5 py-1 rounded-full border-2 border-[#141318] font-mono-num text-xs font-black ${
+          delta <= 0 ? 'bg-[#0BC9DD] text-[#141318]' : 'bg-[#E9232D] text-[#F2EDEF]'
+        }`;
+      }
+      const goalEl = document.getElementById('weightGoalText');
+      if (goalEl) goalEl.textContent = `Goal: ${wd.goal.toFixed(1)} kg (${toGoal > 0 ? `${toGoal.toFixed(1)} kg left` : 'Reached!'})`;
+
+      const curInput = document.getElementById('currentWeightInput');
+      if (curInput && document.activeElement !== curInput) curInput.value = wd.current.toFixed(1);
+
+      const countEl = document.getElementById('weightEntryCount');
+      if (countEl) countEl.textContent = `${wd.history.length} entries`;
+
+      const chartEl = document.getElementById('weightSparklineBox');
+      if (chartEl) chartEl.innerHTML = buildSparklineSVG(wd.history);
+    }
+
+    function renderFridayReportHTML() {
+      const ws = getWeeklyStats();
+      const radius = 38;
+      const circumference = 2 * Math.PI * radius;
+      const offset = circumference - (ws.pct / 100) * circumference;
+
+      const wd = appState.weight;
+      const delta = +(wd.current - wd.previous).toFixed(1);
+      const toGoal = +(wd.current - wd.goal).toFixed(1);
+      const deltaText = delta === 0 ? '0.0 kg' : delta < 0 ? `${delta.toFixed(1)} kg` : `+${delta.toFixed(1)} kg`;
+
+      const dayBarsHTML = WORKOUT_DAYS.map(dk => {
+        const st = getDayStats(dk);
+        const pct = st.total > 0 ? Math.round((st.done / st.total) * 100) : 0;
+        return `
+          <div class="flex flex-col items-center gap-1 flex-1">
+            <span class="font-mono-num text-[9px] font-extrabold text-[#141318]">${pct}%</span>
+            <div class="w-full max-w-[30px] h-20 rounded-lg bg-white border-2 border-[#141318] flex items-end overflow-hidden p-0.5">
+              <div class="w-full rounded bg-[#E9232D] transition-all duration-500" style="height: ${pct === 0 ? 0 : Math.max(pct, 8)}%"></div>
+            </div>
+            <span class="font-mono-num text-[10px] font-black text-[#141318]">${dk}</span>
+          </div>
+        `;
+      }).join('');
+
+      const recentLogsHTML = appState.history.slice(-5).reverse().map(item => `
+        <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-white border-2 border-[#141318] text-xs">
+          <div>
+            <div class="font-black text-[#141318]">${item.title}</div>
+            <div class="text-[10px] font-semibold text-zinc-600">${item.date} • ${item.duration}</div>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-[#F5DE10] border border-[#141318] font-mono-num text-[10px] font-black">${item.doneSets}/${item.totalSets} sets</span>
+        </div>
+      `).join('');
+
+      return `
+        <div class="${slideDirectionClass} space-y-3.5 pb-2">
+          <div class="comic-card p-4 flex items-center justify-between gap-3 animate-card-up halftone-pink">
+            <div class="space-y-1 flex-1">
+              <span class="inline-block px-2 py-0.5 rounded bg-[#F5DE10] border-2 border-[#141318] text-[9px] font-black uppercase tracking-widest text-[#141318]">Friday Rest</span>
+              <h2 class="font-comic text-2xl text-[#141318] leading-tight pt-0.5">Weekly Report</h2>
+              <p class="text-[11px] font-bold text-[#141318]/80">Streak: <span class="font-mono-num text-[#E9232D]">${getStreakCount()}</span> sessions logged</p>
+              <div class="flex items-center gap-2 text-[11px] font-extrabold text-[#141318]">
+                <span>${ws.activeDays}/6 active</span>
+                <span>•</span>
+                <span>${ws.doneEx}/${ws.totalEx} exercises</span>
+              </div>
+            </div>
+            <div class="relative w-24 h-24 shrink-0 flex items-center justify-center bg-[#F2EDEF] rounded-full border-[3px] border-[#141318]">
+              <svg class="w-24 h-24" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="${radius}" fill="none" stroke="rgba(20,19,24,0.12)" stroke-width="9"/>
+                <circle class="progress-ring-circle" cx="50" cy="50" r="${radius}" fill="none"
+                  stroke="#E9232D" stroke-width="9" stroke-linecap="round"
+                  stroke-dasharray="${circumference}" stroke-dashoffset="${offset}"/>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="font-mono-num text-lg font-black text-[#141318] leading-none">${ws.pct}%</span>
+                <span class="text-[8px] font-black uppercase text-zinc-600 mt-0.5">Done</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 animate-card-up" style="animation-delay:40ms">
+            <div class="comic-card p-3 text-center">
+              <div class="text-[9px] font-black uppercase text-zinc-600">Done ✓</div>
+              <div class="font-mono-num text-2xl font-black text-[#E9232D] mt-0.5">${ws.doneSets}</div>
+            </div>
+            <div class="comic-card p-3 text-center">
+              <div class="text-[9px] font-black uppercase text-zinc-600">Skipped ✗</div>
+              <div class="font-mono-num text-2xl font-black text-[#141318] mt-0.5">${ws.crossSets}</div>
+            </div>
+            <div class="comic-card p-3 text-center">
+              <div class="text-[9px] font-black uppercase text-zinc-600">Total Sets</div>
+              <div class="font-mono-num text-2xl font-black text-[#0BC9DD] mt-0.5" style="-webkit-text-stroke: 1px #141318;">${ws.totalSets}</div>
+            </div>
+          </div>
+
+          <div class="comic-card p-4 space-y-2.5 animate-card-up" style="animation-delay:80ms">
+            <div class="flex items-center justify-between">
+              <h3 class="font-comic text-xl text-[#141318] tracking-wide">Day-by-Day Completion</h3>
+              <span class="text-[10px] font-mono-num font-bold text-zinc-600">Sun – Sat</span>
+            </div>
+            <div class="flex items-end justify-between gap-2">${dayBarsHTML}</div>
+          </div>
+
+          <div class="comic-card p-4 space-y-3 animate-card-up" style="animation-delay:120ms">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-comic text-xl text-[#141318] tracking-wide">Weight Tracker</h3>
+                <p id="weightGoalText" class="text-[10px] font-bold text-zinc-600">Goal: ${wd.goal.toFixed(1)} kg (${toGoal > 0 ? `${toGoal.toFixed(1)} kg left` : 'Reached!'})</p>
+              </div>
+              <span id="weightDeltaBadge" class="px-2.5 py-1 rounded-full border-2 border-[#141318] font-mono-num text-xs font-black ${
+                delta <= 0 ? 'bg-[#0BC9DD] text-[#141318]' : 'bg-[#E9232D] text-[#F2EDEF]'
+              }">${deltaText}</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="bg-white border-2 border-[#141318] rounded-xl p-2.5">
+                <label class="text-[9px] uppercase font-black text-zinc-600 block">Previous (Was)</label>
+                <div class="flex items-center gap-1 mt-0.5">
+                  <input type="number" step="0.1" inputmode="decimal" value="${wd.previous.toFixed(1)}"
+                    onchange="updateWeightField('previous', this.value)"
+                    class="w-full bg-transparent font-mono-num text-base font-black text-[#141318] focus:outline-none" />
+                  <span class="text-[11px] font-mono-num font-bold text-zinc-600">kg</span>
+                </div>
+              </div>
+              <div class="bg-[#FFC0E8] border-2 border-[#141318] rounded-xl p-2.5">
+                <label class="text-[9px] uppercase font-black text-[#141318] block">Current (Now)</label>
+                <div class="flex items-center gap-1 mt-0.5">
+                  <input id="currentWeightInput" type="number" step="0.1" inputmode="decimal" value="${wd.current.toFixed(1)}"
+                    onchange="updateWeightField('current', this.value)"
+                    class="w-full bg-transparent font-mono-num text-base font-black text-[#141318] focus:outline-none" />
+                  <span class="text-[11px] font-mono-num font-bold text-[#141318]">kg</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="nudgeCurrentWeight(-0.5)" class="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white font-mono-num text-xs font-black comic-btn">−0.5</button>
+              <button type="button" onclick="nudgeCurrentWeight(0.5)" class="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white font-mono-num text-xs font-black comic-btn">+0.5</button>
+              <button type="button" onclick="logTodaysWeight(event)" class="flex-1 min-h-[44px] py-2.5 rounded-xl bg-[#E9232D] text-[#F2EDEF] text-xs font-black uppercase tracking-wider comic-btn">Log Today</button>
+            </div>
+
+            <div class="pt-2 border-t-2 border-[#141318]/15">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[10px] font-black uppercase text-zinc-600">Recent Trend</span>
+                <span id="weightEntryCount" class="text-[10px] font-mono-num font-bold text-zinc-600">${wd.history.length} entries</span>
+              </div>
+              <div id="weightSparklineBox">${buildSparklineSVG(wd.history)}</div>
+            </div>
+          </div>
+
+          ${appState.history.length > 0 ? `
+            <div class="comic-card p-4 space-y-2 animate-card-up" style="animation-delay:160ms">
+              <h3 class="font-comic text-xl text-[#141318] tracking-wide">Recent Sessions</h3>
+              <div class="space-y-1.5">${recentLogsHTML}</div>
+            </div>
+          ` : ''}
+
+          <button type="button" onclick="openResetModal()" class="w-full min-h-[48px] py-3.5 rounded-xl bg-[#141318] text-[#F5DE10] font-comic text-xl tracking-wider comic-btn">
+            Reset Week for Next Cycle
+          </button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. RENDER WORKOUT DAY VIEW
+    // =========================================================================
+    function getTierBadge(tier) {
+      if (tier === 'S+') return `<span class="px-1.5 py-0.5 rounded border border-[#141318] text-[9px] font-mono-num font-black bg-[#E9232D] text-[#F2EDEF]">S+</span>`;
+      if (tier === 'S') return `<span class="px-1.5 py-0.5 rounded border border-[#141318] text-[9px] font-mono-num font-black bg-[#F5DE10] text-[#141318]">S</span>`;
+      if (tier === 'Cardio') return `<span class="px-1.5 py-0.5 rounded border border-[#141318] text-[9px] font-mono-num font-black bg-[#0BC9DD] text-[#141318]">CARDIO</span>`;
+      return `<span class="px-1.5 py-0.5 rounded border border-[#141318] text-[9px] font-mono-num font-black bg-[#FFC0E8] text-[#141318]">A</span>`;
+    }
+
+    function renderMainWorkout() {
+      const mainEl = document.getElementById('workoutMainArea');
+      const dayKey = appState.selectedDay;
+
+      if (dayKey === 'Fri') {
+        mainEl.innerHTML = renderFridayReportHTML();
+        slideDirectionClass = '';
+        return;
+      }
+
+      const dayData = appState.workouts[dayKey];
+      const isToday = dayKey === getTodayKey();
+      const st = getDayStats(dayKey);
+      const pct = st.total > 0 ? Math.round((st.done / st.total) * 100) : 0;
+      const isDayComplete = st.total > 0 && st.done === st.total;
+
+      let html = `
+        <div class="${slideDirectionClass} space-y-3.5">
+          <div id="dayHeaderCard" class="comic-card p-4 ${isDayComplete ? 'comic-card-done' : ''}">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-black uppercase tracking-widest text-[#E9232D]">${dayData.dayName}</span>
+                  ${isToday ? `<span class="px-1.5 py-0.5 text-[9px] uppercase rounded bg-[#F5DE10] border border-[#141318] text-[#141318] font-black">Today</span>` : ''}
+                  <span id="sessionTimerBadge" class="px-1.5 py-0.5 rounded bg-[#141318] text-[#0BC9DD] font-mono-num text-[9px] font-bold">00:00</span>
+                </div>
+                <h2 class="font-comic text-2xl text-[#141318] mt-0.5 tracking-wide">${dayData.title}</h2>
+                <p class="text-[11px] font-semibold text-zinc-600">${dayData.subtitle}</p>
+              </div>
+              <div class="text-right shrink-0">
+                <div id="dayPctText" class="font-mono-num text-xl font-black text-[#E9232D]">${pct}%</div>
+                <div id="daySetsText" class="text-[10px] font-mono-num font-bold text-[#141318]">${st.done}/${st.total} sets</div>
+              </div>
+            </div>
+            <div class="mt-3 w-full h-3 bg-white border-2 border-[#141318] rounded-full overflow-hidden">
+              <div id="dayProgressBar" class="h-full bg-[#E9232D] transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </div>
+
+          <div id="dayCompleteBanner" class="${isDayComplete ? '' : 'hidden'} comic-card comic-card-done px-4 py-3 text-center halftone-pink">
+            <span class="text-[10px] uppercase tracking-widest text-[#E9232D] font-black">★ Session Complete ★</span>
+            <div class="font-comic text-xl text-[#141318]">Blood Oath Fulfilled</div>
+          </div>
+      `;
+
+      dayData.exercises.forEach((ex, exIdx) => {
+        const allExDone = ex.sets.length > 0 && ex.sets.every(s => s === 'done');
+        const delay = Math.min(exIdx * 35, 180);
+
+        html += `
+          <div id="ex-card-${exIdx}" style="animation-delay:${delay}ms" class="animate-card-up comic-card overflow-hidden ${allExDone ? 'comic-card-done' : ''}">
+            <div class="px-3.5 py-2.5 bg-[#F2EDEF] border-b-2 border-[#141318] flex items-center justify-between gap-2">
+              <button type="button" onclick="openEditExerciseModal(${exIdx})" class="min-w-0 min-h-[44px] flex-1 text-left flex flex-col justify-center">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-mono-num text-[11px] font-black text-[#E9232D]">0${exIdx + 1}</span>
+                  <h3 class="text-[13px] font-extrabold text-[#141318] truncate">${ex.name}</h3>
+                </div>
+                <div class="flex items-center gap-1.5 mt-1">
+                  ${getTierBadge(ex.tier)}
+                  <span id="ex-setcount-${exIdx}" class="px-1.5 py-0.5 rounded border border-[#141318] text-[9px] font-mono-num font-bold bg-white text-[#141318]">
+                    ${ex.sets.length} ${ex.sets.length === 1 ? 'SET' : 'SETS'}
+                  </span>
+                  ${ex.note ? `<span class="text-[10px] font-semibold text-zinc-600 truncate">• ${ex.note}</span>` : ''}
+                </div>
+              </button>
+
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="adjustSetCount(${exIdx}, -1)" title="Remove Set" aria-label="Remove Set"
+                  class="w-9 h-9 rounded-lg bg-white border-2 border-[#141318] text-[#141318] font-mono-num font-black text-sm flex items-center justify-center active:scale-90">−</button>
+                <button type="button" onclick="adjustSetCount(${exIdx}, 1)" title="Add Set" aria-label="Add Set"
+                  class="w-9 h-9 rounded-lg bg-white border-2 border-[#141318] text-[#141318] font-mono-num font-black text-sm flex items-center justify-center active:scale-90">+</button>
+                <button type="button" id="ex-allbtn-${exIdx}" onclick="markAllSetsDone(${exIdx}, event)"
+                  class="ml-0.5 px-2.5 min-h-[36px] rounded-lg text-[10px] font-black border-2 border-[#141318] transition-all active:scale-95
+                  ${allExDone ? 'bg-[#E9232D] text-[#F2EDEF]' : 'bg-[#F5DE10] text-[#141318]'}">
+                  All ✓
+                </button>
+              </div>
+            </div>
+
+            <div id="ex-sets-${exIdx}" class="p-2.5 space-y-2 bg-[#F2EDEF]">
+              ${ex.sets.map((status, setIdx) => {
+                const isDone = status === 'done';
+                const isCross = status === 'cross';
+                return `
+                  <div id="set-row-${exIdx}-${setIdx}" class="relative flex items-center justify-between px-3 py-2 rounded-xl border-2 border-[#141318] transition-colors ${
+                    isDone ? 'bg-[#FFC0E8]' : isCross ? 'bg-zinc-200 opacity-80' : 'bg-white'
+                  }">
+                    ${buildSingleSetRowInner(exIdx, setIdx, status)}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" onclick="openAddExerciseModal()"
+            class="min-h-[44px] py-3.5 rounded-xl bg-[#0BC9DD] text-[#141318] font-black text-xs uppercase tracking-wider comic-btn">
+            + Add Exercise
+          </button>
+          <button type="button" onclick="archiveCurrentSession(event)"
+            class="min-h-[44px] py-3.5 rounded-xl bg-[#F5DE10] text-[#141318] font-black text-xs uppercase tracking-wider comic-btn">
+            Archive Session
+          </button>
+        </div>
+        <p class="text-center text-[10px] font-bold text-[#141318]/65 pt-1">Swipe left or right to switch days</p>
+      </div>`;
+
+      mainEl.innerHTML = html;
+      slideDirectionClass = '';
+    }
+
+    // =========================================================================
+    // 11. INTERACTION HANDLERS (SURGICAL DOM UPDATES)
+    // =========================================================================
+    function selectDay(dayKey, slideClass = '') {
+      slideDirectionClass = slideClass;
+      appState.selectedDay = dayKey;
+      saveAppState();
+      renderDayTabs();
+      renderMainWorkout();
+      document.getElementById('workoutMainArea').scrollTop = 0;
+    }
+
+    function navigateDay(offset, event) {
+      triggerHaptic(10);
+      if (event) spawnTapRing(event.clientX, event.clientY);
+      const idx = DAYS_ORDER.indexOf(appState.selectedDay);
+      const nextIdx = (idx + offset + DAYS_ORDER.length) % DAYS_ORDER.length;
+      selectDay(DAYS_ORDER[nextIdx], offset > 0 ? 'slide-next' : 'slide-prev');
+    }
+
+    function goHomeToday(event) {
+      triggerHaptic(10);
+      if (event) spawnTapRing(event.clientX, event.clientY);
+      selectDay(getTodayKey(), 'slide-next');
+    }
+
+    function scrollWorkoutTop() {
+      const mainEl = document.getElementById('workoutMainArea');
+      if (mainEl) mainEl.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setRowStatus(exIdx, setIdx, targetState, event) {
+      const dayKey = appState.selectedDay;
+      const ex = appState.workouts[dayKey].exercises[exIdx];
+      const nextState = ex.sets[setIdx] === targetState ? 'none' : targetState;
+      ex.sets[setIdx] = nextState;
+
+      triggerHaptic(nextState === 'done' ? 14 : 8);
+      getAudioContext();
+      if (event && nextState === 'done') {
+        spawnTapRing(event.clientX, event.clientY);
+        spawnSparks(event.clientX, event.clientY, 12, '#E9232D');
+        startRestTimer(ex.tier === 'S+' ? 180 : 90);
+      }
+
+      saveAppState();
+      updateSetRowInPlace(exIdx, setIdx);
+      updateExerciseCardHeaderInPlace(exIdx);
+      updateDayHeaderInPlace();
+      renderDayTabs();
+    }
+
+    function markAllSetsDone(exIdx, event) {
+      const dayKey = appState.selectedDay;
+      const ex = appState.workouts[dayKey].exercises[exIdx];
+      const allDone = ex.sets.every(s => s === 'done');
+      ex.sets = ex.sets.map(() => allDone ? 'none' : 'done');
+
+      triggerHaptic(18);
+      getAudioContext();
+      if (!allDone && event) {
+        spawnTapRing(event.clientX, event.clientY);
+        spawnSparks(event.clientX, event.clientY, 14, '#E9232D');
+        startRestTimer(ex.tier === 'S+' ? 180 : 90);
+      }
+
+      saveAppState();
+      ex.sets.forEach((_, idx) => updateSetRowInPlace(exIdx, idx));
+      updateExerciseCardHeaderInPlace(exIdx);
+      updateDayHeaderInPlace();
+      renderDayTabs();
+    }
+
+    function adjustSetCount(exIdx, delta) {
+      const sets = appState.workouts[appState.selectedDay].exercises[exIdx].sets;
+      if (delta > 0 && sets.length < 10) sets.push('none');
+      else if (delta < 0 && sets.length > 1) sets.pop();
+      else return;
+
+      triggerHaptic(8);
+      saveAppState();
+      renderExerciseSetsContainerInPlace(exIdx);
+      updateExerciseCardHeaderInPlace(exIdx);
+      updateDayHeaderInPlace();
+      renderDayTabs();
+    }
+
+    function archiveCurrentSession(event) {
+      const dayKey = appState.selectedDay;
+      if (dayKey === 'Fri') return;
+      const day = appState.workouts[dayKey];
+      const st = getDayStats(dayKey);
+      if (st.done === 0) {
+        showToast('Mark at least 1 set Done first!');
+        return;
+      }
+      const elapsedSec = Math.floor((Date.now() - sessionStartTime) / 1000);
+      appState.history.push({
+        date: getShortDate(),
+        dayKey,
+        title: day.title,
+        doneSets: st.done,
+        totalSets: st.total,
+        duration: formatMMSS(elapsedSec)
+      });
+      triggerHaptic(24);
+      if (event) {
+        spawnTapRing(event.clientX, event.clientY);
+        spawnSparks(event.clientX, event.clientY, 18, '#F5DE10');
+      }
+      sessionStartTime = Date.now();
+      saveAppState();
+      showToast('Session Archived!');
+    }
+
+    function updateWeightField(field, val) {
+      const num = parseFloat(val);
+      if (isNaN(num) || num <= 0) return;
+      appState.weight[field] = +num.toFixed(1);
+      saveAppState();
+      updateWeightUIInPlace();
+    }
+
+    function nudgeCurrentWeight(delta) {
+      triggerHaptic(8);
+      appState.weight.current = +(Math.max(20, appState.weight.current + delta)).toFixed(1);
+      saveAppState();
+      updateWeightUIInPlace();
+    }
+
+    function logTodaysWeight(event) {
+      const inputEl = document.getElementById('currentWeightInput');
+      if (inputEl) {
+        const val = parseFloat(inputEl.value);
+        if (!isNaN(val) && val > 0) appState.weight.current = +val.toFixed(1);
+      }
+      const todayStr = getShortDate();
+      const hist = appState.weight.history;
+      const last = hist[hist.length - 1];
+      if (last && last.date === todayStr) last.value = appState.weight.current;
+      else hist.push({ date: todayStr, value: appState.weight.current });
+
+      triggerHaptic(16);
+      if (event) {
+        spawnTapRing(event.clientX, event.clientY);
+        spawnSparks(event.clientX, event.clientY, 12, '#E9232D');
+      }
+      saveAppState();
+      updateWeightUIInPlace();
+      showToast(`Logged ${appState.weight.current.toFixed(1)} kg`);
+    }
+
+    // Swipe Left / Right to Switch Days (ignoring inputs/selects/modals) + Scroll-to-Top Pill
+    (function setupTouchGestures() {
+      const mainEl = document.getElementById('workoutMainArea');
+      if (!mainEl) return;
+
+      let startX = 0, startY = 0, ignoreSwipe = false;
+      mainEl.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        const t = e.target;
+        ignoreSwipe = Boolean(t && t.closest('input, select, textarea, [role="dialog"]'));
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+
+      mainEl.addEventListener('touchend', (e) => {
+        if (ignoreSwipe || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 68 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+          if (dx < 0) navigateDay(1);
+          else navigateDay(-1);
+        }
+      }, { passive: true });
+
+      mainEl.addEventListener('scroll', () => {
+        const pill = document.getElementById('scrollTopPill');
+        if (pill) pill.classList.toggle('hidden', mainEl.scrollTop < 260);
+      }, { passive: true });
+    })();
+
+    // =========================================================================
+    // 12. MODALS (Backdrop Tap + Escape Key Support)
+    // =========================================================================
+    function handleBackdropClick(event, closeFn) {
+      if (event.target === event.currentTarget) closeFn();
+    }
+
+    function closeAllModals() {
+      closeStatsModal();
+      closeSettingsModal();
+      closeAddExerciseModal();
+      closeEditExerciseModal();
+      closeResetModal();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllModals();
+    });
+
+    function openStatsModal(event) {
+      triggerHaptic(10);
+      if (event) spawnTapRing(event.clientX, event.clientY);
+      const ws = getWeeklyStats();
+      const wd = appState.weight;
+      const delta = +(wd.current - wd.previous).toFixed(1);
+
+      document.getElementById('modalContentArea').innerHTML = `
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-white border-2 border-[#141318] rounded-xl p-2.5">
+            <div class="text-[9px] font-black uppercase text-zinc-600">Done ✓</div>
+            <div class="font-mono-num text-xl font-black text-[#E9232D] mt-0.5">${ws.doneSets}</div>
+          </div>
+          <div class="bg-white border-2 border-[#141318] rounded-xl p-2.5">
+            <div class="text-[9px] font-black uppercase text-zinc-600">Skip ✗</div>
+            <div class="font-mono-num text-xl font-black text-[#141318] mt-0.5">${ws.crossSets}</div>
+          </div>
+          <div class="bg-white border-2 border-[#141318] rounded-xl p-2.5">
+            <div class="text-[9px] font-black uppercase text-zinc-600">Completion</div>
+            <div class="font-mono-num text-xl font-black text-[#0BC9DD] mt-0.5" style="-webkit-text-stroke: 0.8px #141318;">${ws.pct}%</div>
+          </div>
+        </div>
+        <div class="bg-white border-2 border-[#141318] rounded-xl p-3 flex items-center justify-between text-xs">
+          <div>
+            <div class="text-[9px] font-black uppercase text-zinc-600">Weight Progress</div>
+            <div class="font-mono-num font-black text-[#141318] mt-0.5">${wd.previous.toFixed(1)} → ${wd.current.toFixed(1)} kg</div>
+          </div>
+          <span class="font-mono-num font-black ${delta <= 0 ? 'text-[#0BC9DD]' : 'text-[#E9232D]'}">
+            ${delta > 0 ? '+' : ''}${delta.toFixed(1)} kg
+          </span>
+        </div>
+        <button type="button" onclick="closeStatsModal(); selectDay('Fri', 'slide-next');"
+          class="w-full min-h-[44px] py-3.5 rounded-xl bg-[#E9232D] text-[#F2EDEF] font-black text-xs uppercase tracking-wider comic-btn">
+          Open Full Friday Report
+        </button>
+      `;
+      document.getElementById('statsModal').classList.remove('hidden');
+    }
+
+    function closeStatsModal() {
+      document.getElementById('statsModal').classList.add('hidden');
+    }
+
+    function openSettingsModal(event) {
+      triggerHaptic(10);
+      if (event) spawnTapRing(event.clientX, event.clientY);
+      const btn = document.getElementById('soundToggleBtn');
+      if (btn) {
+        btn.textContent = appState.soundOn ? 'ON' : 'OFF';
+        btn.className = `min-w-[56px] min-h-[44px] px-3.5 py-2 rounded-lg border-2 border-[#141318] font-mono-num text-xs font-black ${
+          appState.soundOn ? 'bg-[#0BC9DD] text-[#141318]' : 'bg-zinc-200 text-zinc-600'
+        }`;
+      }
+      document.getElementById('settingsModal').classList.remove('hidden');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.add('hidden');
+    }
+
+    function toggleSoundSetting() {
+      appState.soundOn = !appState.soundOn;
+      saveAppState();
+      openSettingsModal();
+    }
+
+    function exportBackupJSON() {
+      try {
+        const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'VAMPIREs_Deen_x_V4mpyr_backup.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Backup Exported!');
+      } catch (e) {
+        showToast('Export failed');
+      }
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && parsed.workouts) {
+            appState = sanitizeState(parsed);
+            saveAppState();
+            updateHeaderAthleteTag();
+            renderDayTabs();
+            renderMainWorkout();
+            closeSettingsModal();
+            showToast('Backup Imported!');
+          } else {
+            showToast('Invalid backup file');
+          }
+        } catch (err) {
+          showToast('Error reading JSON');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function openAddExerciseModal() {
+      document.getElementById('newExName').value = '';
+      document.getElementById('newExNote').value = '';
+      document.getElementById('newExSets').value = '3';
+      document.getElementById('addExerciseModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('newExName')?.focus(), 50);
+    }
+    function closeAddExerciseModal() {
+      document.getElementById('addExerciseModal').classList.add('hidden');
+    }
+    function confirmAddExercise() {
+      const name = document.getElementById('newExName').value.trim();
+      const tier = document.getElementById('newExTier').value;
+      const count = Math.min(10, Math.max(1, parseInt(document.getElementById('newExSets').value, 10) || 3));
+      const note = document.getElementById('newExNote').value.trim();
+      if (!name) {
+        showToast('Enter an exercise name');
+        return;
+      }
+      appState.workouts[appState.selectedDay].exercises.push({
+        id: 'ex-' + Date.now(),
+        name,
+        tier,
+        note,
+        sets: Array.from({ length: count }, () => 'none')
+      });
+      saveAppState();
+      closeAddExerciseModal();
+      renderMainWorkout();
+      renderDayTabs();
+      showToast('Exercise Added!');
+    }
+
+    function openEditExerciseModal(exIdx) {
+      editingExIndex = exIdx;
+      const ex = appState.workouts[appState.selectedDay].exercises[exIdx];
+      document.getElementById('editExTitle').textContent = ex.name;
+      document.getElementById('editExNote').value = ex.note || '';
+      document.getElementById('editExerciseModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('editExNote')?.focus(), 50);
+    }
+    function closeEditExerciseModal() {
+      document.getElementById('editExerciseModal').classList.add('hidden');
+      editingExIndex = null;
+    }
+    function saveExerciseNote() {
+      if (editingExIndex === null) return;
+      appState.workouts[appState.selectedDay].exercises[editingExIndex].note = document.getElementById('editExNote').value.trim();
+      saveAppState();
+      closeEditExerciseModal();
+      renderMainWorkout();
+      showToast('Note Saved');
+    }
+    function deleteCurrentExercise() {
+      if (editingExIndex === null) return;
+      appState.workouts[appState.selectedDay].exercises.splice(editingExIndex, 1);
+      saveAppState();
+      closeEditExerciseModal();
+      renderMainWorkout();
+      renderDayTabs();
+      showToast('Exercise Removed');
+    }
+
+    function openResetModal() {
+      document.getElementById('resetConfirmModal').classList.remove('hidden');
+    }
+    function closeResetModal() {
+      document.getElementById('resetConfirmModal').classList.add('hidden');
+    }
+    function confirmResetWeek() {
+      WORKOUT_DAYS.forEach(dk => {
+        appState.workouts[dk].exercises.forEach(ex => {
+          ex.sets = ex.sets.map(() => 'none');
+        });
+      });
+      saveAppState();
+      closeResetModal();
+      renderDayTabs();
+      renderMainWorkout();
+      showToast('Fresh week started!');
+    }
+
+    // Boot
+    window.onload = function () {
+      updateHeaderAthleteTag();
+      renderDayTabs();
+      renderMainWorkout();
+      runVfxLoop();
+      runLaunchSequence();
+    };
+  </script>
+</body>
+</html>
